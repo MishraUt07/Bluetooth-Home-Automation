@@ -1,0 +1,51 @@
+#include "BluetoothSerial.h"
+
+BluetoothSerial SerialBT;
+
+// Define Relay Pins
+const int relay1 = 26;
+const int relay2 = 27;
+const int relay3 = 32;
+const int relay4 = 33;
+
+void setup() {
+Serial.begin(115200);
+
+// Start Bluetooth with your custom device name
+SerialBT.begin("CyberNode_ESP32");
+Serial.println("Bluetooth Started! Ready to pair...");
+
+pinMode(relay1, OUTPUT);
+pinMode(relay2, OUTPUT);
+pinMode(relay3, OUTPUT);
+pinMode(relay4, OUTPUT);
+
+// Most relay modules are "Active LOW", meaning sending a HIGH signal turns them OFF.
+// We set them to HIGH on startup so your appliances don't turn on immediately.
+digitalWrite(relay1, HIGH);
+digitalWrite(relay2, HIGH);
+digitalWrite(relay3, HIGH);
+digitalWrite(relay4, HIGH);
+}
+
+void loop() {
+if (SerialBT.available()) {
+char incomingChar = SerialBT.read();
+
+// Match the incoming character to the correct relay action  
+switch (incomingChar) {  
+  case '1': digitalWrite(relay1, LOW); break;  // Relay 1 ON  
+  case '2': digitalWrite(relay1, HIGH); break; // Relay 1 OFF  
+    
+  case '3': digitalWrite(relay2, LOW); break;  // Relay 2 ON  
+  case '4': digitalWrite(relay2, HIGH); break; // Relay 2 OFF  
+    
+  case '5': digitalWrite(relay3, LOW); break;  // Relay 3 ON  
+  case '6': digitalWrite(relay3, HIGH); break; // Relay 3 OFF  
+    
+  case '7': digitalWrite(relay4, LOW); break;  // Relay 4 ON  
+  case '8': digitalWrite(relay4, HIGH); break; // Relay 4 OFF  
+}
+
+}
+}
